@@ -128,3 +128,17 @@ def test_ca03_6_error_422_no_expone_trazas_ni_sql(client):
     assert "SELECT" not in text
     assert "INSERT" not in text
     assert "sqlite" not in text.lower()
+
+
+def test_422_no_devuelve_el_valor_rechazado(client):
+    rejected = "Dato-Confidencial-" + "a" * 110
+
+    response = client.post("/tickets", json=valid_ticket(title=rejected))
+
+    assert response.status_code == 422
+    assert rejected not in response.text
+    assert "Dato-Confidencial" not in response.text
+    errors = response.json()["detail"]
+    assert errors
+    assert all(set(error) == {"loc", "msg", "type"} for error in errors)
+    assert errors[0]["loc"] == ["body", "title"]
