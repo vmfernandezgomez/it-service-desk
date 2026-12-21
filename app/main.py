@@ -26,6 +26,10 @@ class TicketCreate(BaseModel):
     priority: Priority
 
 
+class StatusUpdate(BaseModel):
+    status: Status
+
+
 class Ticket(BaseModel):
     id: int
     title: str
@@ -95,4 +99,30 @@ def get_ticket(ticket_id: int) -> Ticket:
         ).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Incidencia no encontrada")
+    return Ticket(**dict(row))
+
+
+@app.patch("/tickets/{ticket_id}/status", response_model=Ticket)
+def update_ticket_status(ticket_id: int, payload: StatusUpdate) -> Ticket:
+    changed_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with closing(connect()) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        current = conn.execute(
+            "SELECT status FROM tickets WHERE id = ?", (ticket_id,)
+        ).fetchone()
+        if current is None:
+            raise HTTPException(status_code=404, detail="Incidencia no encontrada")
+        conn.execute(
+            "UPDATE tickets SET status = ? WHERE id = ?", (payload.status, ticket_id)
+        )
+        conn.execute(
+            "INSERT INTO audit (ticket_id, from_status, to_status, changed_at) "
+            "VALUES (?, ?, ?, ?)",
+            (ticket_id, current["status"], payload.status, changed_at),
+        )
+        row = conn.execute(
+            "SELECT id, title, description, priority, status, created_at "
+            "FROM tickets WHERE id = ?",
+            (ticket_id,),
+        ).fetchone()
     return Ticket(**dict(row))
