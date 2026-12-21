@@ -1,0 +1,16 @@
+name: CD
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: tar -czf it-service-desk.tar.gz app requirements.txt README.md
+      - uses: actions/upload-artifact@v6
+        with:
+          name: it-service-desk
+          path: it-service-desk.tar.gz

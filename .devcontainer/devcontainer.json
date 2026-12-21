@@ -1,0 +1,1 @@
+{"name":"IT Desk Python","image":"mcr.microsoft.com/devcontainers/python:1-3.12-bookworm","customizations":{"vscode":{"extensions":["GitHub.copilot","GitHub.copilot-chat","ms-python.python"]}},"forwardPorts":[8000],"postCreateCommand":"pip install -r requirements.txt"}
