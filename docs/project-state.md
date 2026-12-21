@@ -47,3 +47,9 @@ Si Security encuentra problemas, Developer corrige el código y QA repite las pr
 
 Decisiones de spec §6: aceptadas (ver spec §6).
 Pendiente: revisar `plan.md`, `tasks.md` y `docs/security-policy.md` para asignar T-00 a T-09.
+
+## US-01 Implementación (#6)
+- `POST /tickets` implementado en `app/main.py` (Pydantic, SQL parametrizado, SQLite en `app/db.py`; ruta por `TICKETS_DB_PATH`).
+- El `422` no devuelve el valor rechazado (manejador propio).
+- CA-01.6 se verifica contando filas en la base de datos, porque `GET /tickets` es US-02.
+- Pruebas: `tests/test_create_ticket.py`, 9 tests pasan; `ruff check .` sin errores.
