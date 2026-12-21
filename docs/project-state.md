@@ -1,34 +1,13 @@
 # Estado
 Objetivo: crear API de incidencias.
-Completado:
-- Infraestructura.
-- Especificación aprobada: [spec.md](/workspaces/it-service-desk/specs/spec.md), [plan.md](/workspaces/it-service-desk/specs/plan.md), [tasks.md](/workspaces/it-service-desk/specs/tasks.md) (US-01 a US-03).
-- Issues:
-  - US-01 Alta: #6
-  - US-02 Consulta: #7
-  - US-03 Estado y auditoría: #8
-
-Pendiente:
-- Implementación de US-03 (#8). US-01 (#6) y US-02 (#7) implementadas en `feature/tickets`, sin fusionar.
-- Pruebas de US-03. Las de US-01 y US-02 están ejecutadas (ver P7).
-
-## P7 Contexto
-- IDs: US-01 (#6), US-02 (#7), US-03 (#8). Rama `feature/tickets`, sin fusionar a `develop`.
-- Implementado: US-01 y US-02 en [app/main.py](/workspaces/it-service-desk/app/main.py) y [app/db.py](/workspaces/it-service-desk/app/db.py). US-03 no implementada.
-- Decisiones (spec §6, aceptadas): transiciones libres (incluida la identidad); recorte antes de validar longitud; `description` y `created_at` en la respuesta; CA-03.5 se prueba con US-01.
-- Pruebas: `ruff` sin errores; `pytest` en verde; cobertura 100 % (ejecutadas por la persona en `tests/`).
-- API probada en `/docs`: POST 201, GET lista, GET 404 y GET 200.
-- Security (skill security-audit): hallazgos 1-3 corregidos (422 sin valor rechazado; README con 127.0.0.1 y puerto Private; aviso de no PII). Pendiente para US-03: hallazgo 4 (auditoría de cambios de estado).
-- Próximo paso: abrir la PR de `feature/tickets` hacia `develop`. No fusionada; issues #6 y #7 abiertas.
+- Completado: infraestructura y especificación aprobada ([spec.md](/workspaces/it-service-desk/specs/spec.md), [plan.md](/workspaces/it-service-desk/specs/plan.md), [tasks.md](/workspaces/it-service-desk/specs/tasks.md)).
+- IDs: US-01 Alta #6, US-02 Consulta #7, US-03 Estado y auditoría #8. Implementadas y fusionadas en `develop` (PR #11 y #12); issues cerradas y en Done.
+- Decisiones (spec §6): transiciones de estado libres, incluida la identidad, que se audita; recorte antes de validar longitud; `description` y `created_at` en la respuesta; `404` sin auditar.
+- Auditoría: `PATCH /tickets/{id}/status` escribe `tickets` y `audit` en una transacción `BEGIN IMMEDIATE` con rollback ante fallo.
+- Pruebas: `ruff` sin errores; `pytest` en verde; cobertura ≥ 80 %.
+- Security: hallazgos 1-4 resueltos.
+- Próximo paso: sección 09, CI/CD.
 - Experimentos de contexto (sección 04): ver docs/experimentos-contexto.md.
-
-## P2 Implementación US-01 y US-02
-- Implementado: T-00 (esquema `tickets` y `audit`, idempotente), T-01 a T-05. US-03 no implementada.
-- Archivos: [app/main.py](/workspaces/it-service-desk/app/main.py), [app/db.py](/workspaces/it-service-desk/app/db.py).
-- Decisiones: ruta de SQLite en variable `TICKET_DB` (por defecto `tickets.db`), leída en cada operación para aislar pruebas; la tabla `audit` se crea en T-00 pero no se escribe hasta US-03; `Title`/`Description` recortan antes de validar longitud (spec §6.2).
-- Pruebas: verificación ad hoc previa con `TestClient` sobre BD temporal (28 comprobaciones correctas). Tests en `tests/` y cobertura: ver P7.
-- Security: resuelto el hallazgo sobre el `422` que incluía el valor rechazado (ver P7).
-- Commits locales en `feature/tickets`; la rama se publica para abrir la PR.
 
 ## Plan de traspasos
 Estado: tareas planificadas, no realizadas. No hay código implementado ni pruebas ejecutadas para estas historias.
