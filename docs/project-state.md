@@ -2,7 +2,7 @@
 Objetivo: crear API de incidencias.
 - Completado: infraestructura y especificación aprobada ([spec.md](/workspaces/it-service-desk/specs/spec.md), [plan.md](/workspaces/it-service-desk/specs/plan.md), [tasks.md](/workspaces/it-service-desk/specs/tasks.md)).
 - IDs: US-01 Alta #6, US-02 Consulta #7, US-03 Estado y auditoría #8. Implementadas y fusionadas en `develop` (PR #11 y #12); issues cerradas y en Done.
-- Decisiones (spec §6): transiciones de estado libres, incluida la identidad, que se audita; recorte antes de validar longitud; `description` y `created_at` en la respuesta; `404` sin auditar.
+- Decisiones (spec §6): transiciones de estado libres, incluida la identidad, que se audita; recorte antes de validar longitud; `description` y `created_at` en la respuesta; `404` sin auditar; CA-03.5 se prueba con US-01.
 - Auditoría: `PATCH /tickets/{id}/status` escribe `tickets` y `audit` en una transacción `BEGIN IMMEDIATE` con rollback ante fallo.
 - Pruebas: `ruff` sin errores; `pytest` en verde; cobertura ≥ 80 %.
 - Security: hallazgos 1-4 resueltos.
@@ -10,7 +10,7 @@ Objetivo: crear API de incidencias.
 - Experimentos de contexto (sección 04): ver docs/experimentos-contexto.md.
 
 ## Plan de traspasos
-Estado: tareas planificadas, no realizadas. No hay código implementado ni pruebas ejecutadas para estas historias.
+Estado: plan ejecutado. US-01 y US-02 en la PR #11 y US-03 en la PR #12, fusionadas en `develop`. Se conserva como referencia.
 
 Orden: US-01 → US-02 → US-03. Cada historia pasa por Planner → Developer → QA → Security, con aprobación de la persona entre roles.
 
