@@ -50,9 +50,7 @@ def test_ca03_2_cada_patch_aceptado_genera_una_fila_de_auditoria(client):
 def test_transicion_a_mismo_estado_se_acepta_y_se_audita(client):
     created = create_ticket(client)
 
-    response = client.patch(
-        f"/tickets/{created['id']}/status", json={"status": "open"}
-    )
+    response = client.patch(f"/tickets/{created['id']}/status", json={"status": "open"})
 
     assert response.status_code == 200
     assert audit_rows(created["id"]) == [(created["id"], "open", "open")]
