@@ -18,7 +18,7 @@ Pendiente:
 - Experimento B (spec, project-state) cubre CA-01.1 a CA-01.6 pero omite el test de inyección SQL, PII y puerto local; añade test de recorte y criterio de terminado.
 - Detalle de experimentos: docs/experimentos-contexto.md.
 - Pruebas: ninguna ejecutada todavía; tokens no disponibles en ninguno de los dos experimentos.
-- Decisiones abiertas (spec §6): transiciones libres (incluida la identidad), recorte de espacios antes de validar longitud, campos `description` y `created_at` en la respuesta.
+- Decisiones (spec §6): aceptadas — transiciones libres (incluida la identidad), recorte antes de validar longitud, `description` y `created_at` en la respuesta, CA-03.5 se prueba con US-01.
 
 Próximo paso: sección 06, MCP.
 
@@ -45,10 +45,5 @@ Orden: US-01 → US-02 → US-03. Cada historia pasa por Planner → Developer �
 
 Si Security encuentra problemas, Developer corrige el código y QA repite las pruebas de la CA afectada; si la causa es ambigua en la spec, Planner la actualiza y la persona la aprueba antes de volver a Developer.
 
-Decisiones y datos pendientes:
-- Transiciones libres o restringidas (spec §6.1).
-- Recorte de espacios antes o después de validar longitud (spec §6.2).
-- Campos `description` y `created_at` en la respuesta (spec §6.3).
-- Ubicación de CA-03.5 (inyección SQL) en US-01 o US-03.
-- `plan.md`, `tasks.md` y `docs/security-policy.md` no revisados para asignar T-00 a T-09.
-- Confirmar si la aprobación de la spec cubre las decisiones de §6, que siguen marcadas como pendientes.
+Decisiones de spec §6: aceptadas (ver spec §6).
+Pendiente: revisar `plan.md`, `tasks.md` y `docs/security-policy.md` para asignar T-00 a T-09.

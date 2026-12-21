@@ -58,7 +58,7 @@ Excluido:
 - Si `status` no pertenece al enum → `422`, sin modificar el ticket ni registrar auditoría.
 - Éxito → `200` con el registro actualizado.
 - Cada cambio aceptado inserta una fila en `audit` con `from_status`, `to_status` y `changed_at`, en la misma transacción que la actualización del ticket.
-- Transiciones: cualquier transición entre estados válidos está permitida (incluida la misma de estado a sí mismo, que se acepta y se audita). *Pendiente de confirmación: ver §6.*
+- Transiciones: cualquier transición entre estados válidos está permitida (incluida la misma de estado a sí mismo, que se acepta y se audita).
 
 ## 4. Requisitos no funcionales (SEC-01)
 - Toda entrada se valida con el esquema del framework antes de tocar la base de datos.
@@ -96,11 +96,12 @@ Excluido:
 - CA-T.1: `/docs` (Swagger) lista los cuatro endpoints con sus esquemas.
 - CA-T.2: Ninguna otra ruta se añade ni modifica por este trabajo.
 
-## 6. Decisiones y supuestos (a confirmar)
-1. **Transiciones de estado**: se asume que cualquier transición es válida, incluida la identidad. El brief no define una máquina de estados. Si se requiere un flujo restringido (p. ej. `resolved` → solo `open`), debe especificarse antes de implementar US-03.
-2. **Recorte de espacios**: se asume que `title` y `description` se almacenan sin espacios laterales, pero la longitud máxima se evalúa tras el recorte. Alternativa: evaluar el valor tal cual recibido.
-3. **Campos de respuesta**: se incluyen `created_at` y `description` en la respuesta, aunque el contrato solo menciona `id` y `status`.
+## 6. Decisiones aceptadas
+1. **Transiciones de estado**: cualquier transición entre estados válidos está permitida, incluida la identidad (p. ej. `open` → `open`), que se acepta y se audita. No hay máquina de estados restringida.
+2. **Recorte de espacios**: `title` y `description` se recortan antes de validar; las longitudes mínima y máxima se evalúan sobre el valor recortado, que es el que se almacena.
+3. **Campos de respuesta**: la respuesta incluye `description` y `created_at` además de `id` y `status`, que son los que exige el contrato.
 4. **Paginación**: no se implementa; el listado devuelve todos los registros.
-5. **Auditoría de creación**: no se registra fila en `audit` al crear (solo transiciones de estado), según el contrato.
+5. **Auditoría de creación**: no se registra fila en `audit` al crear; solo se auditan los cambios de estado.
+6. **Ubicación de CA-03.5**: la prueba de inyección SQL sobre `title` se implementa con US-01, porque usa `POST /tickets`; en US-03 se comprueba además que el `UPDATE` y el `INSERT` en `audit` están parametrizados.
 
 Estado: aprobada para el laboratorio
